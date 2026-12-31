@@ -1,2 +1,5 @@
 # Updater
 lineage.updater.uri=https://raw.githubusercontent.com/roms-experimental/OTA/refs/heads/lineageos/uke.json
+
+# Xiaomi stock ROM device identifier
+ro.product.mod_device=uke_global

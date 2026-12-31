@@ -1,0 +1,5 @@
+on early-init && property:ro.boot.product.hardware.sku=ukepgl
+    setprop ro.product.marketname "POCO Pad X1"
+
+on init && property:ro.product.marketname=
+    setprop ro.product.marketname "Xiaomi Pad 7"
