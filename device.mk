@@ -13,7 +13,12 @@ $(call inherit-product, device/xiaomi/sm8635-common/common.mk)
 # Overlays
 PRODUCT_PACKAGES += \
     FrameworksResUke \
-    SettingsProviderResUke
+    SettingsProviderResUke \
+    WifiOverlayUke
+
+# UKE-specific network tuning
+PRODUCT_PACKAGES += \
+    init.uke.network.rc
 
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
