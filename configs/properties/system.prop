@@ -1,3 +1,6 @@
+# SurfaceFlinger / HWUI stock tuning
+ro.hwui.max_texture_allocation_size=209715200
+
 # Updater
 lineage.updater.uri=https://raw.githubusercontent.com/roms-experimental/OTA/refs/heads/lineageos/uke.json
 
