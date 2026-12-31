@@ -25,3 +25,11 @@ $(call inherit-product, vendor/xiaomi/uke/uke-vendor.mk)
 # Display
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/configs/display/display_settings.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/display_settings.xml
+
+# SKU-specific stock model and attestation properties
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/configs/odm/ukein_model.prop:$(TARGET_COPY_OUT_ODM)/etc/ukein_model.prop \
+    $(DEVICE_PATH)/configs/odm/ukepgl_model.prop:$(TARGET_COPY_OUT_ODM)/etc/ukepgl_model.prop
+
+PRODUCT_PACKAGES += \
+    init.uke.identity.rc

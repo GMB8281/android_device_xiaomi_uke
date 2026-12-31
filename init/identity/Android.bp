@@ -1,0 +1,8 @@
+// SPDX-License-Identifier: Apache-2.0
+
+prebuilt_etc {
+    name: "init.uke.identity.rc",
+    src: "init.uke.identity.rc",
+    sub_dir: "init",
+    vendor: true,
+}
