@@ -1,0 +1,8 @@
+// SPDX-License-Identifier: Apache-2.0
+
+prebuilt_etc {
+    name: "init.uke.network.rc",
+    src: "init.uke.network.rc",
+    sub_dir: "init/hw",
+    vendor: true,
+}

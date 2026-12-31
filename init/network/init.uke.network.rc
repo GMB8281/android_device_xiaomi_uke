@@ -1,0 +1,3 @@
+on boot
+    write /proc/sys/net/core/rmem_max 16777216
+    write /proc/sys/net/core/wmem_max 8388608
