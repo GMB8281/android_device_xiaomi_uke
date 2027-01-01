@@ -1,0 +1,12 @@
+# Dedicated domain for the UKE Lineage high touch polling service.
+type hal_lineage_touch_uke, domain;
+hal_server_domain(hal_lineage_touch_uke, hal_lineage_touch)
+
+type hal_lineage_touch_uke_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_lineage_touch_uke)
+
+binder_call(hal_lineage_touch_uke, servicemanager)
+
+# Access the stock Xiaomi TouchFeature HAL.
+hal_client_domain(hal_lineage_touch_uke, hal_touchfeature_xiaomi)
+binder_call(hal_lineage_touch_uke, hal_touchfeature_xiaomi_server)
