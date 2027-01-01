@@ -1,3 +1,7 @@
+# Audio framework properties
+audio.sys.noisy.broadcast.delay=600
+audio.sys.offload.pstimeout.secs=3
+
 # SurfaceFlinger / HWUI stock tuning
 ro.hwui.max_texture_allocation_size=209715200
 
