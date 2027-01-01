@@ -7,7 +7,9 @@
 
 #include <aidl/vendor/lineage/health/BnChargingControl.h>
 #include <aidl/vendor/lineage/health/ChargingControlSupportedMode.h>
+#include <aidl/vendor/lineage/health/ChargingLimitInfo.h>
 
+#include <cstdint>
 #include <mutex>
 
 namespace aidl {
