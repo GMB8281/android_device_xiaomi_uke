@@ -1,3 +1,0 @@
-# Access the stock Xiaomi TouchFeature HAL.
-hal_client_domain(hal_lineage_touch_default, hal_touchfeature_xiaomi)
-binder_call(hal_lineage_touch_default, hal_touchfeature_xiaomi_server)
