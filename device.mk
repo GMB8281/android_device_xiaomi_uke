@@ -35,6 +35,26 @@ $(call inherit-product, vendor/xiaomi/uke/uke-vendor.mk)
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/configs/display/display_settings.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/display_settings.xml
 
+# Recovery touchscreen
+PRODUCT_PACKAGES += \
+    recovery_touch_thp \
+    init.recovery.qcom.rc
+
+# Recovery has no ODM mount, so provide the THP runtime dependencies in its ramdisk.
+PRODUCT_COPY_FILES += \
+    $(foreach lib,libtensorflowlite_touch_c libtouchreport libtouchsensor, \
+        vendor/xiaomi/sm8635-common/proprietary/odm/lib64/$(lib).so:$(TARGET_COPY_OUT_RECOVERY)/root/system/lib64/$(lib).so)
+
+# NT36532 firmware is downloaded by the driver during probe.
+PRODUCT_COPY_FILES += \
+    $(foreach panel,csot tm, \
+        vendor/xiaomi/uke/proprietary/odm/firmware/novatek_nt36532_o82_fw_$(panel).bin:$(TARGET_COPY_OUT_RECOVERY)/root/lib/firmware/novatek_nt36532_o82_fw_$(panel).bin)
+
+# THP configuration and models consumed by libtouchreport.
+PRODUCT_COPY_FILES += \
+    $(foreach file,o82_nova_thp_config.ini o82_nova_tm_thp_config.ini film_model.tflite glove_model.tflite palm_check.tflite water_check.tflite, \
+        vendor/xiaomi/uke/proprietary/odm/firmware/$(file):$(TARGET_COPY_OUT_RECOVERY)/root/vendor/odm/firmware/$(file))
+
 # SKU-specific stock model and attestation properties
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/configs/odm/ukein_model.prop:$(TARGET_COPY_OUT_ODM)/etc/ukein_model.prop \
