@@ -62,12 +62,10 @@ PRODUCT_COPY_FILES += \
     $(foreach panel,csot tm, \
         vendor/xiaomi/uke/proprietary/odm/firmware/novatek_nt36532_o82_fw_$(panel).bin:$(TARGET_COPY_OUT_RECOVERY)/root/lib/firmware/novatek_nt36532_o82_fw_$(panel).bin)
 
-# libtouchreport opens THP configs and TFLite models by absolute path
-# under /odm/firmware. Recovery does not mount the ODM partition, so stage
-# them at that exact path in the recovery ramdisk.
+# THP configuration and models consumed by libtouchreport.
 PRODUCT_COPY_FILES += \
     $(foreach file,o82_nova_thp_config.ini o82_nova_tm_thp_config.ini film_model.tflite glove_model.tflite palm_check.tflite water_check.tflite, \
-        vendor/xiaomi/uke/proprietary/odm/firmware/$(file):$(TARGET_COPY_OUT_RECOVERY)/root/odm/firmware/$(file))
+        vendor/xiaomi/uke/proprietary/odm/firmware/$(file):$(TARGET_COPY_OUT_RECOVERY)/root/vendor/odm/firmware/$(file))
 
 # SKU-specific stock model and attestation properties
 PRODUCT_COPY_FILES += \
