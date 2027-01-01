@@ -38,7 +38,7 @@ PRODUCT_COPY_FILES += \
 # Recovery touchscreen
 PRODUCT_PACKAGES += \
     recovery_touch_thp \
-    init.recovery.uke.rc
+    init.recovery.qcom.rc
 
 # Recovery has no ODM mount, so provide the THP runtime dependencies in its ramdisk.
 PRODUCT_COPY_FILES += \
