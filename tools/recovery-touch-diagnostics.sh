@@ -25,7 +25,8 @@ case "${1:-}" in
         ;;
     --live)
         echo "Streaming live recovery input events. Touch the screen; press Ctrl-C to stop."
-        exec adb_cmd shell getevent -lt
+        adb_cmd shell getevent -lt
+        exit $?
         ;;
     *)
         echo "Usage: $0 [--live]" >&2
