@@ -14,6 +14,13 @@ PRODUCT_COPY_FILES += \
 # Inherit from the common OEM chipset makefile.
 $(call inherit-product, device/xiaomi/sm8635-common/common.mk)
 
+# UKE implements the Lineage charging-control AIDL on top of smart_chg.
+# Replace the common sysfs toggle service to avoid a duplicate
+# IChargingControl/default registration.
+PRODUCT_PACKAGES -= vendor.lineage.health-service.default
+PRODUCT_PACKAGES += \
+    vendor.lineage.health-service.uke
+
 # Overlays
 PRODUCT_PACKAGES += \
     FrameworksResUke \
