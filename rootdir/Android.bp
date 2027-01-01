@@ -1,0 +1,8 @@
+// SPDX-License-Identifier: Apache-2.0
+
+prebuilt_etc {
+    name: "init.recovery.uke.rc",
+    src: "etc/init.recovery.uke.rc",
+    sub_dir: "init",
+    recovery: true,
+}

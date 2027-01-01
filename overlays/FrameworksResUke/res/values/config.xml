@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Detect Xiaomi Turbo charging through the Qualcomm battery sysfs node. -->
+    <bool name="config_hasTurboPowerCharger">true</bool>
+    <string name="config_oemFastChargerStatusPath" translatable="false">/sys/class/qcom-battery/quick_charge_type</string>
+    <string name="config_oemFastChargerStatusValue" translatable="false">3</string>
+</resources>

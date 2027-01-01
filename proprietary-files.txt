@@ -1099,6 +1099,7 @@ vendor/etc/thermal-map.conf
 vendor/etc/thermald-devices.conf
 
 # Touchscreen firmware
+odm/lib64/libtensorflowlite_touch_c.so
 odm/firmware/film_model.tflite
 odm/firmware/glove_model.tflite
 odm/firmware/novatek_nt36532_o82_fw_csot.bin

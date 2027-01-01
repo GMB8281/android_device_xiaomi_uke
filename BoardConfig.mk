@@ -7,6 +7,9 @@
 # Include the common OEM chipset BoardConfig.
 include device/xiaomi/sm8635-common/BoardConfigCommon.mk
 
+# UKE-specific Health service SELinux policy.
+BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
+
 # Bootloader
 TARGET_BOOTLOADER_BOARD_NAME := uke
 
