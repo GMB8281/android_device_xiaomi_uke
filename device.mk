@@ -51,13 +51,12 @@ PRODUCT_PACKAGES += \
     recovery_touch_thp \
     init.recovery.qcom.rc
 
-# Recovery has no ODM mount. The THP runtime libraries are staged in the
-# recovery system tree; libtouchreport's dependencies are loaded from here.
+# Recovery has no ODM mount, so provide the THP runtime dependencies in its ramdisk.
 PRODUCT_COPY_FILES += \
     $(foreach lib,libtensorflowlite_touch_c libtouchreport libtouchsensor, \
         vendor/xiaomi/sm8635-common/proprietary/odm/lib64/$(lib).so:$(TARGET_COPY_OUT_RECOVERY)/root/system/lib64/$(lib).so)
 
-# NT36532 firmware is requested by the kernel driver during probe.
+# NT36532 firmware is downloaded by the driver during probe.
 PRODUCT_COPY_FILES += \
     $(foreach panel,csot tm, \
         vendor/xiaomi/uke/proprietary/odm/firmware/novatek_nt36532_o82_fw_$(panel).bin:$(TARGET_COPY_OUT_RECOVERY)/root/lib/firmware/novatek_nt36532_o82_fw_$(panel).bin)
