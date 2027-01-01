@@ -3,10 +3,15 @@ on init
     setprop ro.minui.default_touch_rotation ROTATION_RIGHT
 
 on boot
+    # Recovery modules are loaded before the service class starts, but the
+    # touchscreen probe and its device/sysfs nodes are asynchronous.
+    wait /dev/xiaomi-touch 10
+    wait /sys/class/touch/touch_dev/touch_thp_ic_cmd_data 10
     start recovery_touch_thp
 
 service recovery_touch_thp /system/bin/recovery_touch_thp
     disabled
     user root
     group root input system
+    setenv LD_LIBRARY_PATH /system/lib64
     seclabel u:r:recovery:s0

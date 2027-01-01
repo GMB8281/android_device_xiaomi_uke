@@ -44,20 +44,23 @@ PRODUCT_PACKAGES += \
     recovery_touch_thp \
     init.recovery.qcom.rc
 
-# Recovery has no ODM mount, so provide the THP runtime dependencies in its ramdisk.
+# Recovery has no ODM mount. The THP runtime libraries are staged in its
+# system tree, where the recovery dynamic linker can resolve them.
 PRODUCT_COPY_FILES += \
     $(foreach lib,libtensorflowlite_touch_c libtouchreport libtouchsensor, \
         vendor/xiaomi/sm8635-common/proprietary/odm/lib64/$(lib).so:$(TARGET_COPY_OUT_RECOVERY)/root/system/lib64/$(lib).so)
 
-# NT36532 firmware is downloaded by the driver during probe.
+# NT36532 firmware is requested by the kernel driver during probe.
 PRODUCT_COPY_FILES += \
     $(foreach panel,csot tm, \
         vendor/xiaomi/uke/proprietary/odm/firmware/novatek_nt36532_o82_fw_$(panel).bin:$(TARGET_COPY_OUT_RECOVERY)/root/lib/firmware/novatek_nt36532_o82_fw_$(panel).bin)
 
-# THP configuration and models consumed by libtouchreport.
+# libtouchreport opens THP configs and TFLite models by absolute path
+# under /odm/firmware. Recovery does not mount the ODM partition, so stage
+# them at that exact path in the recovery ramdisk.
 PRODUCT_COPY_FILES += \
     $(foreach file,o82_nova_thp_config.ini o82_nova_tm_thp_config.ini film_model.tflite glove_model.tflite palm_check.tflite water_check.tflite, \
-        vendor/xiaomi/uke/proprietary/odm/firmware/$(file):$(TARGET_COPY_OUT_RECOVERY)/root/vendor/odm/firmware/$(file))
+        vendor/xiaomi/uke/proprietary/odm/firmware/$(file):$(TARGET_COPY_OUT_RECOVERY)/root/odm/firmware/$(file))
 
 # SKU-specific stock model and attestation properties
 PRODUCT_COPY_FILES += \
