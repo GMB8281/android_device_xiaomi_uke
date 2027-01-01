@@ -15,7 +15,7 @@ cc_binary {
 }
 
 prebuilt_etc {
-    name: "init.recovery.uke.rc",
+    name: "init.recovery.qcom.rc",
     src: "init.recovery.uke.rc",
     sub_dir: "init",
     recovery: true,
