@@ -75,6 +75,30 @@ adb_cmd shell '
 '
 
 echo
+echo "========== RECOVERY THP RUNTIME FILES =========="
+adb_cmd shell '
+    for path in \
+        /system/lib64/libtouchreport.so \
+        /system/lib64/libtensorflowlite_touch_c.so \
+        /system/lib64/libtouchsensor.so \
+        /lib/firmware/novatek_nt36532_o82_fw_csot.bin \
+        /lib/firmware/novatek_nt36532_o82_fw_tm.bin \
+        /odm/firmware/o82_nova_thp_config.ini \
+        /odm/firmware/o82_nova_tm_thp_config.ini \
+        /odm/firmware/film_model.tflite \
+        /odm/firmware/glove_model.tflite \
+        /odm/firmware/palm_check.tflite \
+        /odm/firmware/water_check.tflite
+    do
+        if [ -r "$path" ]; then
+            ls -l "$path"
+        else
+            echo "MISSING/UNREADABLE: $path"
+        fi
+    done
+'
+
+echo
 echo "========== INPUT CAPABILITIES =========="
 adb_cmd shell getevent -pl || true
 
