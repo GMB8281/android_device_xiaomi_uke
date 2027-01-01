@@ -31,6 +31,10 @@ PRODUCT_SOONG_NAMESPACES += \
 # Inherit the proprietary files
 $(call inherit-product, vendor/xiaomi/uke/uke-vendor.mk)
 
+# High touch polling rate support
+PRODUCT_PACKAGES += \
+    vendor.lineage.touch-service.uke
+
 # Display
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/configs/display/display_settings.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/display_settings.xml
