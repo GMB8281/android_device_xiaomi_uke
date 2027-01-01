@@ -1,6 +1,4 @@
 on boot
-    # The qti battery charger module creates this node during early boot.
-    wait /sys/class/qcom-battery/smart_chg 10
     chown system system /sys/class/qcom-battery/smart_chg
     chmod 0660 /sys/class/qcom-battery/smart_chg
 
