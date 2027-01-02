@@ -36,46 +36,13 @@ constexpr int kSocLimitShift = 16;
 constexpr int kMinSocLimit = 1;
 constexpr int kMaxSocLimit = 100;
 
-bool ReadSmartChgValue(uint32_t* value) {
-    std::string contents;
-    int parsed = 0;
-
-    if (!ReadFileToString(kSmartChgPath, &contents) ||
-        !ParseInt(Trim(contents), &parsed) || parsed < 0) {
-        PLOG(ERROR) << "Failed to read or parse " << kSmartChgPath;
-        return false;
-    }
-
-    *value = static_cast<uint32_t>(parsed);
-    return true;
-}
-
 }  // namespace
 
 ndk::ScopedAStatus ChargingControl::getChargingEnabled(bool* _aidl_return) {
     std::lock_guard<std::mutex> lock(mLock);
 
-    uint32_t value = 0;
-    if (!ReadSmartChgValue(&value)) {
-        return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
-    }
-
-    const uint32_t mode = value & (kSmartChgEnable | kSmartChgNavigation);
-    if (mode == kSmartChgNavigation) {
-        *_aidl_return = true;
-        return ndk::ScopedAStatus::ok();
-    }
-
-    if (mode == (kSmartChgEnable | kSmartChgNavigation)) {
-        const uint32_t socLimit = value >> kSocLimitShift;
-        if (socLimit >= kMinSocLimit && socLimit <= kMaxSocLimit) {
-            *_aidl_return = false;
-            return ndk::ScopedAStatus::ok();
-        }
-    }
-
-    LOG(ERROR) << "Unexpected smart_chg state: " << value;
-    return ndk::ScopedAStatus::fromExceptionCode(EX_ILLEGAL_STATE);
+    *_aidl_return = mChargingEnabled;
+    return ndk::ScopedAStatus::ok();
 }
 
 ndk::ScopedAStatus ChargingControl::setChargingEnabled(bool enabled) {
@@ -99,6 +66,10 @@ ndk::ScopedAStatus ChargingControl::setChargingEnabled(bool enabled) {
         return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
     }
 
+    // Update the cached state only after the kernel accepted the command.
+    mChargingEnabled = enabled;
+    LOG(INFO) << "Charging " << (enabled ? "enabled" : "bypassed")
+              << " via smart_chg, value=" << value;
     return ndk::ScopedAStatus::ok();
 }
 
