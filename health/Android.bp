@@ -5,6 +5,10 @@
 
 cc_binary {
     name: "vendor.lineage.health-service.uke",
+    // The common SM8635 product also selects the generic implementation.
+    // Replace it at the Soong package-install stage so only this HAL and its
+    // VINTF fragment are installed for UKE.
+    overrides: ["vendor.lineage.health-service.default"],
     init_rc: ["vendor.lineage.health-service.uke.rc"],
     vintf_fragments: ["vendor.lineage.health-service.uke.xml"],
     relative_install_path: "hw",
