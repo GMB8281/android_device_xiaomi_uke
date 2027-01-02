@@ -9,7 +9,6 @@
 #include <aidl/vendor/lineage/health/ChargingControlSupportedMode.h>
 #include <aidl/vendor/lineage/health/ChargingLimitInfo.h>
 
-#include <cstdint>
 #include <mutex>
 
 namespace aidl {
@@ -29,6 +28,9 @@ class ChargingControl : public BnChargingControl {
 
   private:
     std::mutex mLock;
+    // smart_chg readback is not reliable on UKE; track the last successful
+    // command instead of interpreting the PMIC GLINK readback as a mode.
+    bool mChargingEnabled = true;
 };
 
 }  // namespace health
